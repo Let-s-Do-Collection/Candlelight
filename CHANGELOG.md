@@ -1,3 +1,18 @@
+[2.1.17]
+
+**Added**
+* Shift + right-click with an empty hand on the Napkin, Glass or Wine Glass of a Table Set takes it off the table
+
+**Fixed**
+* Right-clicking the plate of a Table Set eats the dish, right-clicking the Glass drinks from it. Before, any click drank from the glasses first
+* The inside of open Drawers is no longer upside down
+* The pipe of the Bamboo Kitchen Sink is no longer black
+* Z-fighting in the bottom corners of the Bamboo Stove
+* Removed unused translations of the old Eat Tomato advancement
+* Updated the Russian translation (thanks to Tefnya)
+
+***
+
 [2.1.16]
 
 **Added**

@@ -22,7 +22,7 @@ Ever dreamed of the perfect dinner in Minecraft? Candlelight provides everything
 
 <br>
 
-This version offers improved compatibility with [Let's Do] Farm & Charm, featuring additional items, refined recipes and expanded mechanics.
+Candlelight builds on [Let's Do] Farm & Charm and adds its own items, recipes and mechanics.
 
 <br>
 

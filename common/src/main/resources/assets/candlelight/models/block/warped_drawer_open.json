@@ -1,5 +1,5 @@
 {
-  "parent": "foundation:block/template_drawer_open",
+  "parent": "candlelight:block/template_drawer_open",
   "textures": {
     "front": "candlelight:block/warped_drawer_front",
     "side": "candlelight:block/warped_cabinet_side",

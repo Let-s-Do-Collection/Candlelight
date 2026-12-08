@@ -72,6 +72,9 @@ public class TableSetInfoProvider implements BlockInfoProvider {
         if (!state.getValue(TableSetBlock.NAPKIN) || !state.getValue(TableSetBlock.GLASS) || !state.getValue(TableSetBlock.WINE_GLASS)) {
             sections.add(hint("add_hint"));
         }
+        if (state.getValue(TableSetBlock.NAPKIN) || state.getValue(TableSetBlock.GLASS) || state.getValue(TableSetBlock.WINE_GLASS)) {
+            sections.add(hint("take_hint"));
+        }
         if (cloche) {
             sections.add(hint("cloche_hint"));
         }

@@ -164,6 +164,30 @@ public class TableSetBlock extends StorageBlock {
         if (NapkinItem.isBorrowed(stack) || WineGlassItem.isBorrowed(stack)) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
+        if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown()) {
+            BooleanProperty part = null;
+            if (state.getValue(NAPKIN) && hitsNapkin(state, pos, hit)) part = NAPKIN;
+            else if (state.getValue(WINE_GLASS) && hitsPart(state, pos, hit, WINE_GLASS_SHAPE)) part = WINE_GLASS;
+            else if (state.getValue(GLASS) && hitsPart(state, pos, hit, GLASS_SHAPE)) part = GLASS;
+            if (part != null) {
+                if (!world.isClientSide()) {
+                    BlockState newState = state.setValue(part, false);
+                    if (part == WINE_GLASS) newState = newState.setValue(WINE_GLASS_DRINK, false);
+                    if (part == GLASS) newState = newState.setValue(GLASS_DRINK, false);
+                    if (part != NAPKIN && world.getBlockEntity(pos) instanceof TableSetBlockEntity tableSet) {
+                        tableSet.setDrink(part == WINE_GLASS, ItemStack.EMPTY);
+                    }
+                    world.setBlockAndUpdate(pos, newState);
+                    ItemStack taken = new ItemStack(getItemFromProperty(part));
+                    if (!player.getInventory().add(taken)) {
+                        player.drop(taken, false);
+                    }
+                    world.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5F, 1.2F);
+                }
+                return ItemInteractionResult.sidedSuccess(world.isClientSide());
+            }
+        }
+
         if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND && state.getValue(NAPKIN) && hitsNapkin(state, pos, hit)) {
             if (!world.isClientSide()) {
                 world.setBlockAndUpdate(pos, state.setValue(NAPKIN, false));
@@ -182,12 +206,11 @@ public class TableSetBlock extends StorageBlock {
             return ItemInteractionResult.sidedSuccess(world.isClientSide());
         }
 
-        if (stack.isEmpty() && hasDrink(state)) {
+        if (stack.isEmpty() && state.getValue(GLASS_DRINK) && hitsPart(state, pos, hit, GLASS_SHAPE)) {
             if (!world.isClientSide() && world.getBlockEntity(pos) instanceof TableSetBlockEntity tableSet) {
-                boolean wineGlass = !state.getValue(GLASS_DRINK);
-                world.setBlockAndUpdate(pos, state.setValue(wineGlass ? WINE_GLASS_DRINK : GLASS_DRINK, false));
-                drink(world, pos, player, tableSet.getDrink(wineGlass));
-                tableSet.setDrink(wineGlass, ItemStack.EMPTY);
+                world.setBlockAndUpdate(pos, state.setValue(GLASS_DRINK, false));
+                drink(world, pos, player, tableSet.getDrink(false));
+                tableSet.setDrink(false, ItemStack.EMPTY);
             }
             return ItemInteractionResult.sidedSuccess(world.isClientSide());
         }
